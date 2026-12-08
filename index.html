@@ -1,47 +1,88 @@
-
-print("🔒 NAVEGUE SEGURO")
-print("Você sabe identificar um possível golpe?")
-print("-" * 45)
-
-perguntas = [
-    "A mensagem pede dinheiro com urgência?",
-    "A mensagem contém um link desconhecido?",
-    "A mensagem pede senha ou código de verificação?",
-    "A mensagem promete um prêmio muito vantajoso?",
-    "A mensagem ameaça bloquear sua conta?"
-]
-
-pontos = 0
-
-for pergunta in perguntas:
-    while True:
-        resposta = input(pergunta + " (sim/não): ").strip().lower()
-
-        if resposta in ["sim", "s", "não", "nao", "n"]:
-            break
-
-        print("Por favor, responda sim ou não.")
-
-    if resposta in ["sim", "s"]:
-        pontos += 1
-
-print("\n" + "=" * 45)
-print("RESULTADO DA ANÁLISE")
-print("=" * 45)
-
-print(f"Sinais de risco identificados: {pontos} de 5")
-
-if pontos >= 2:
-    print("🚨 ATENÇÃO! POSSÍVEL GOLPE!")
-    print("Não clique em links nem faça pagamentos.")
-    print("Confirme a informação por um canal oficial.")
-
-elif pontos == 1:
-    print("⚠️ CUIDADO! Existe um sinal de risco.")
-    print("Verifique a origem antes de agir.")
-
-else:
-    print("🔎 Nenhum dos cinco sinais foi identificado.")
-    print("Isso NÃO garante que a mensagem seja segura.")
-
-print("\n🔒 Navegue Seguro: na dúvida, verifique!")
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Navegue Seguro</title>
+<style>
+body{font-family:Arial,sans-serif;background:#eef4f8;color:#243447;padding:16px;margin:0}
+main{max-width:650px;margin:auto;background:white;padding:22px;border-radius:18px}
+h1,h2{text-align:center;color:#145b80}
+p{line-height:1.6}
+.pergunta{background:#f1f5f9;padding:16px;margin:15px 0;border-radius:12px}
+button{padding:12px;border:1px solid #cbd5e1;border-radius:8px;font-size:16px;cursor:pointer}
+.opcao{width:46%;margin:2%;background:white}
+.ativo{background:#145b80;color:white}
+.acao{width:100%;background:#145b80;color:white;margin-top:12px}
+#resultado{padding:18px;margin-top:18px;border-radius:12px}
+.dicas{background:#edf6ff;padding:16px;margin-top:20px;border-radius:12px;line-height:1.8}
+footer{font-size:12px;text-align:center;margin-top:20px}
+</style>
+</head>
+<body>
+<main>
+<h1>🔒 Navegue Seguro</h1>
+<h2>Você sabe identificar um golpe?</h2>
+<p>Responda às perguntas para identificar possíveis sinais de golpes digitais.</p>
+<div id="perguntas"></div>
+<button class="acao" onclick="analisar()">🔍 Analisar risco de golpe</button>
+<div id="resultado" hidden aria-live="polite"></div>
+<button class="acao" onclick="reiniciar()">Fazer nova análise</button>
+<div class="dicas">
+<h3>🛡️ Como se proteger</h3>
+<ul>
+<li>Não clique em links desconhecidos.</li>
+<li>Nunca compartilhe senhas ou códigos.</li>
+<li>Confirme pedidos de dinheiro por outro canal.</li>
+<li>Desconfie de ofertas exageradas.</li>
+<li>Consulte os canais oficiais.</li>
+</ul>
+</div>
+<footer>Ferramenta educativa. Não garante a identificação de todas as fraudes.</footer>
+</main>
+<script>
+const perguntas=[
+"A mensagem pede dinheiro com urgência?",
+"A mensagem contém um link desconhecido?",
+"A mensagem pede senha ou código de verificação?",
+"A mensagem promete um prêmio ou vantagem exagerada?",
+"A mensagem ameaça bloquear sua conta?"
+];
+let respostas=Array(5).fill(null);
+function montar(){
+document.getElementById("perguntas").innerHTML=perguntas.map((p,i)=>'<div class="pergunta"><p><strong>'+(i+1)+'. '+p+'</strong></p><button class="opcao" id="s'+i+'" onclick="responder('+i+',1)">Sim</button><button class="opcao" id="n'+i+'" onclick="responder('+i+',0)">Não</button></div>').join("");
+}
+function responder(i,v){
+respostas[i]=v;
+document.getElementById("s"+i).classList.toggle("ativo",v===1);
+document.getElementById("n"+i).classList.toggle("ativo",v===0);
+document.getElementById("resultado").hidden=true;
+}
+function analisar(){
+if(respostas.includes(null)){alert("Responda a todas as perguntas.");return;}
+const pontos=respostas.reduce((a,b)=>a+b,0);
+const r=document.getElementById("resultado");
+r.hidden=false;
+if(pontos===0){
+r.style.background="#dcfce7";
+r.innerHTML="<h3>🟢 Poucos sinais de alerta</h3>Nenhum dos sinais avaliados foi identificado. Isso não garante que a mensagem seja segura.";
+}else if(pontos<=2&&respostas[2]!==1){
+r.style.background="#fef3c7";
+r.innerHTML="<h3>🟡 Atenção! Situação suspeita</h3>Verifique a origem da mensagem antes de agir.";
+}else{
+r.style.background="#fee2e2";
+r.innerHTML="<h3>🔴 Forte suspeita de golpe</h3>Não faça pagamentos, não clique em links suspeitos e não forneça dados pessoais.";
+}
+r.innerHTML+="<p>Sinais identificados: "+pontos+" de 5.</p>";
+r.scrollIntoView({behavior:"smooth"});
+}
+function reiniciar(){
+respostas=Array(5).fill(null);
+montar();
+document.getElementById("resultado").hidden=true;
+window.scrollTo({top:0,behavior:"smooth"});
+}
+montar();
+</script>
+</body>
+</html>
