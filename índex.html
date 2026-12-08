@@ -1,0 +1,47 @@
+
+print("🔒 NAVEGUE SEGURO")
+print("Você sabe identificar um possível golpe?")
+print("-" * 45)
+
+perguntas = [
+    "A mensagem pede dinheiro com urgência?",
+    "A mensagem contém um link desconhecido?",
+    "A mensagem pede senha ou código de verificação?",
+    "A mensagem promete um prêmio muito vantajoso?",
+    "A mensagem ameaça bloquear sua conta?"
+]
+
+pontos = 0
+
+for pergunta in perguntas:
+    while True:
+        resposta = input(pergunta + " (sim/não): ").strip().lower()
+
+        if resposta in ["sim", "s", "não", "nao", "n"]:
+            break
+
+        print("Por favor, responda sim ou não.")
+
+    if resposta in ["sim", "s"]:
+        pontos += 1
+
+print("\n" + "=" * 45)
+print("RESULTADO DA ANÁLISE")
+print("=" * 45)
+
+print(f"Sinais de risco identificados: {pontos} de 5")
+
+if pontos >= 2:
+    print("🚨 ATENÇÃO! POSSÍVEL GOLPE!")
+    print("Não clique em links nem faça pagamentos.")
+    print("Confirme a informação por um canal oficial.")
+
+elif pontos == 1:
+    print("⚠️ CUIDADO! Existe um sinal de risco.")
+    print("Verifique a origem antes de agir.")
+
+else:
+    print("🔎 Nenhum dos cinco sinais foi identificado.")
+    print("Isso NÃO garante que a mensagem seja segura.")
+
+print("\n🔒 Navegue Seguro: na dúvida, verifique!")
